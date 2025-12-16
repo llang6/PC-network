@@ -97,7 +97,7 @@ mdl = struct();
 
 % dimensionality
 mdl.module_dims = [ ...
-    size(X_train,2), ...
+    size(X_train, 2), ...
     repmat(options.hidden_layer_width, 1, length(labels)), ...
     cellfun(@(labels_i) length(labels_i), labels) ...
 ];
@@ -195,12 +195,12 @@ a_init = A_init(:);
 theta_init = [w_init ; a_init];
 
 % check valid batch size
-batch_size = min(max(options.batch_size, 1), size(X_train,1));
+batch_size = min(max(options.batch_size, 1), size(X_train, 1));
 if (batch_size ~= options.batch_size)
     fprintf('\nWarning: Batch size changed to %i because %i was invalid\n', batch_size, options.batch_size);
     options.batch_size = batch_size;
 end
-if strcmp(options.optimizer_for_learning, 'fmincg_automatic') && (batch_size ~= size(X_train,1))
+if strcmp(options.optimizer_for_learning, 'fmincg_automatic') && (batch_size ~= size(X_train, 1))
     error('fmincg_automatic optimizer will only work for full batch gradient descent');
 end
 
@@ -316,39 +316,39 @@ fig.Position(3:4) = [560, 750];
 % xs
 subplot(3, 2, 1); hold all; title('x');
 plot_trace = cell2mat(cellfun(@(x_t) x_t{1}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 3); hold all;
 plot_trace = cell2mat(cellfun(@(x_t) x_t{2}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 5); hold all;
 plot_trace = cell2mat(cellfun(@(x_t) x_t{3}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 % mus
 subplot(3, 2, 2); hold all; title('\mu');
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{1}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 1);
 subplot(3, 2, 4); hold all;
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{2}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 6); hold all;
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{3}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
@@ -413,38 +413,38 @@ fig.Position(3:4) = [560, 750];
 % xs
 subplot(3, 2, 1); hold all; title('x');
 plot_trace = cell2mat(cellfun(@(x_t) x_t{1}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 3); hold all;
 plot_trace = cell2mat(cellfun(@(x_t) x_t{2}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 5); hold all;
 plot_trace = cell2mat(cellfun(@(x_t) x_t{3}, x_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 % mus
 subplot(3, 2, 2); hold all; title('\mu');
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{1}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 4); hold all;
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{2}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
 subplot(3, 2, 6); hold all;
 plot_trace = cell2mat(cellfun(@(mu_t) mu_t{3}, mu_over_time, 'UniformOutput', 0));
-for iNode = 1:size(plot_trace,1)
+for iNode = 1:size(plot_trace, 1)
     plot(plot_trace(iNode, :), 'linewidth', 2);
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
@@ -465,7 +465,7 @@ subplot_width = 2 * length(labels) + 3;
 subplot_grid = reshape(1:(subplot_width * length(labels)), subplot_width, length(labels))';
 
 inds = subplot_grid(:, 1:length(labels));
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)'); hold all;
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)'); hold all;
 X_original = data_out.X_original(data_out.train_inds(i_data), :);
 imagesc(reshape(X_original, sqrt(length(X_original)), sqrt(length(X_original))));
 xlim([0.5, 20.5]); ylim([0.5, 20.5]);
@@ -474,7 +474,7 @@ title('Original data');
 set(gca, 'ydir', 'reverse', 'color', 'none', 'box', 'off', 'fontsize', 14); 
 
 inds = subplot_grid(:, (length(labels) + 1):(2 * length(labels)));
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)'); hold all;
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)'); hold all;
 imagesc(reshape(x_over_time{end}{1}, 10, 10));
 xlim([0.5, 10.5]); ylim([0.5, 10.5]);
 xticks([]); yticks([]); axis square;
@@ -482,7 +482,7 @@ title('x^{(1)}');
 set(gca, 'ydir', 'reverse', 'color', 'none', 'box', 'off', 'fontsize', 14); 
 
 inds = subplot_grid(:, (end - 1):end);
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)');
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)');
 barh(labels{1}, x_over_time{end}{end});
 title('x^{(3) *}');
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14); 
@@ -498,7 +498,7 @@ for i = 1:length(mdl.module_dims)
         subplot(length(mdl.module_dims), length(mdl.module_dims), count);
         plot(a_over_time(ind, :), 'linewidth', 2);
         ylim([0, 1]);
-        xlim([1, size(a_over_time,2)]);
+        xlim([1, size(a_over_time, 2)]);
         title(sprintf('a^{(%i \\rightarrow %i)}', i, j));
         set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off');
     end
@@ -508,7 +508,7 @@ end
 if options.fix_A
     fig = figure(6); clf; sgtitle('Fixed structure');
     fig.Position(3:4) = [790, 700];
-    A_graph = digraph(A_final .* (A_final >= 0.03));
+    A_graph = digraph(A_final .* (A_final >= options.cutoff_a));
     line_widths = 3 * A_graph.Edges.Weight / max(A_graph.Edges.Weight); 
     plot(A_graph, ...
         'Layout', 'layered', ...
@@ -544,7 +544,7 @@ else
     
     fig = figure(7); clf; sgtitle('Learned structure');
     fig.Position(3:4) = [790, 700];
-    A_graph = digraph(A_final .* (A_final >= 0.03));
+    A_graph = digraph(A_final .* (A_final >= options.cutoff_a));
     line_widths = 3 * A_graph.Edges.Weight / max(A_graph.Edges.Weight); 
     plot(A_graph, ...
         'Layout', 'layered', ...
@@ -615,8 +615,8 @@ end
 
 % plot: training diagnostics
 u_a_over_time = diff(a_over_time')';
-alignment_a_over_time = NaN(1, size(u_a_over_time,2));
-for t = 1:size(u_a_over_time,2)
+alignment_a_over_time = NaN(1, size(u_a_over_time, 2));
+for t = 1:size(u_a_over_time, 2)
     dOda = dOda_over_time(:, t);
     u_a = u_a_over_time(:, t);
     alignment_a = (u_a' * dOda) / norm(u_a) / norm(dOda);
@@ -625,8 +625,8 @@ end
 
 if exist('dOdw_over_time', 'var')
     u_w_over_time = diff(w_over_time')';
-    alignment_w_over_time = NaN(1, size(u_w_over_time,2));
-    for t = 1:size(u_w_over_time,2)
+    alignment_w_over_time = NaN(1, size(u_w_over_time, 2));
+    for t = 1:size(u_w_over_time, 2)
         dOdw = dOdw_over_time(:, t);
         u_w = u_w_over_time(:, t);
         alignment_w = (u_w' * dOdw) / norm(u_w) / norm(dOdw);
@@ -642,26 +642,26 @@ title('O');
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 subplot(4, 2, 3);
 if exist('dOdw_over_time', 'var')
-    plot(arrayfun(@(t) norm(dOdw_over_time(:, t)), 1:size(dOdw_over_time,2)), 'linewidth', 2);
-    xlim([1, size(dOdw_over_time,2)]);
+    plot(arrayfun(@(t) norm(dOdw_over_time(:, t)), 1:size(dOdw_over_time, 2)), 'linewidth', 2);
+    xlim([1, size(dOdw_over_time, 2)]);
     title('norm(dO/dw)');
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 subplot(4, 2, 4);
-plot(arrayfun(@(t) norm(dOda_over_time(:, t)), 1:size(dOda_over_time,2)), 'linewidth', 2);
-xlim([1, size(dOda_over_time,2)]);
+plot(arrayfun(@(t) norm(dOda_over_time(:, t)), 1:size(dOda_over_time, 2)), 'linewidth', 2);
+xlim([1, size(dOda_over_time, 2)]);
 title('norm(dO/da)');
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 subplot(4, 2, 5);
 if exist('dOdw_over_time', 'var')
-    plot(arrayfun(@(t) norm(u_w_over_time(:, t)), 1:size(u_w_over_time,2)), 'linewidth', 2);
-    xlim([1, size(u_w_over_time,2)]);
+    plot(arrayfun(@(t) norm(u_w_over_time(:, t)), 1:size(u_w_over_time, 2)), 'linewidth', 2);
+    xlim([1, size(u_w_over_time, 2)]);
     title('norm(u_w)');
 end
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 subplot(4, 2, 6);
-plot(arrayfun(@(t) norm(u_a_over_time(:, t)), 1:size(u_a_over_time,2)), 'linewidth', 2);
-xlim([1, size(u_a_over_time,2)]);
+plot(arrayfun(@(t) norm(u_a_over_time(:, t)), 1:size(u_a_over_time, 2)), 'linewidth', 2);
+xlim([1, size(u_a_over_time, 2)]);
 title('norm(u_a)');
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 subplot(4, 2, 7);

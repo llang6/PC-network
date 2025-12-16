@@ -45,8 +45,8 @@ set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 %% minimum distance classifier for comparison
 centroids = cell2mat(arrayfun(@(x) mean(X_train(y_train == x, :), 1), labels, 'UniformOutput', 0));
 score_vec = zeros(length(labels), 1);
-for i_ex = 1:size(X_test,1)
-    d = arrayfun(@(i_cent) sqrt(sum((X_test(i_ex, :) - centroids(i_cent, :)) .^ 2)), 1:size(centroids,1));
+for i_ex = 1:size(X_test, 1)
+    d = arrayfun(@(i_cent) sqrt(sum((X_test(i_ex, :) - centroids(i_cent, :)) .^ 2)), 1:size(centroids, 1));
     [~, ind] = min(d);
     if (y_test(i_ex) == labels(ind))
         score_vec = score_vec + 1.0 * (labels == labels(ind));
@@ -107,7 +107,7 @@ options.activation_funs = {'tanh', 'tanh', 'linear'};
 options.loss_fun = 'MSE';
 options.lambda = 0.6; % L2 penalty on weights (hyperparameter)
 options.initial_W = 'epsilon_rand';
-options.batch_size = size(X_train,1); % the gradient is averaged over a batch before an update
+options.batch_size = size(X_train, 1); % the gradient is averaged over a batch before an update
 options.max_num_epochs = 1000; % in each epoch, the model sees the entire dataset once 
 options.optimizer = 'adam'; % 'fmincg_automatic', 'adam'
 options.adam_alpha = 0.010;
@@ -123,7 +123,7 @@ options.threshold_consecutive_epochs = 5;
 rng(99995); % for repeatability
 
 % dimensionality
-module_dims = [size(X_train,2), options.hidden_layers_widths, length(labels)];
+module_dims = [size(X_train, 2), options.hidden_layers_widths, length(labels)];
 if length(options.activation_funs) ~= length(module_dims)
     error('Wrong number of activation functions specified for architecture with %i layers', length(module_dims));
 end
@@ -148,12 +148,12 @@ end
 w_init = cell2mat(arrayfun(@(i) W_init{i}(:), (1:length(W_init))', 'UniformOutput', 0));
 
 % check valid batch size
-batch_size = min(max(options.batch_size, 1), size(X_train,1));
+batch_size = min(max(options.batch_size, 1), size(X_train, 1));
 if (batch_size ~= options.batch_size)
     fprintf('\nWarning: Batch size changed to %i because %i was invalid\n', batch_size, options.batch_size);
     options.batch_size = batch_size;
 end
-if strcmp(options.optimizer, 'fmincg_automatic') && (batch_size ~= size(X_train,1))
+if strcmp(options.optimizer, 'fmincg_automatic') && (batch_size ~= size(X_train, 1))
     error('fmincg_automatic optimizer will only work for full batch gradient descent');
 end
 
@@ -188,7 +188,7 @@ set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14);
 drawnow;
 
 %% plot: a learned prediction from the training set
-i_data = randi([1, size(X_train,1)]);
+i_data = randi([1, size(X_train, 1)]);
 
 a = fun.MLP.prediction(w_final, module_dims, X_train(i_data, :)', options);
 
@@ -205,7 +205,7 @@ subplot_width = 2 * length(labels) + 3;
 subplot_grid = reshape(1:(subplot_width * length(labels)), subplot_width, length(labels))';
 
 inds = subplot_grid(:, 1:length(labels));
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)'); hold all;
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)'); hold all;
 imagesc(reshape(data_out.X_original(data_out.train_inds(i_data), :), 20, 20));
 xlim([0.5, 20.5]); ylim([0.5, 20.5]);
 xticks([]); yticks([]); axis square;
@@ -213,7 +213,7 @@ title('Original data');
 set(gca, 'ydir', 'reverse', 'color', 'none', 'box', 'off', 'fontsize', 14); 
 
 inds = subplot_grid(:, (length(labels) + 1):(2 * length(labels)));
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)'); hold all;
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)'); hold all;
 imagesc(reshape(a{1}, sqrt(length(a{1})), sqrt(length(a{1}))));
 xlim([0, sqrt(length(a{1}))] + 0.5); ylim([0, sqrt(length(a{1}))] + 0.5);
 xticks([]); yticks([]); axis square;
@@ -221,7 +221,7 @@ title('a^{(1)}');
 set(gca, 'ydir', 'reverse', 'color', 'none', 'box', 'off', 'fontsize', 14); 
 
 inds = subplot_grid(:, (end - 1):end);
-subplot(size(subplot_grid,1), size(subplot_grid,2), inds(:)');
+subplot(size(subplot_grid, 1), size(subplot_grid, 2), inds(:)');
 barh(labels, a{end});
 title(sprintf('a^{(%i)}', length(module_dims)));
 set(gca, 'tickdir', 'out', 'color', 'none', 'box', 'off', 'fontsize', 14); 
